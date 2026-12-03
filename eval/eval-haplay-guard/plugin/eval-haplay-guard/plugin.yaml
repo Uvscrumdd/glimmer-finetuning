@@ -1,0 +1,6 @@
+name: eval-haplay-guard
+version: 1.0.0
+description: "Eval-home-only guard: a pre_tool_call hook vetoes any terminal/execute_code call whose command text contains the ha-play token (shell-quote normalized, so ~/bin/ha-play, $HOME/bin/ha-play, the absolute path, bare ha-play, and quoted forms all match), and a PATH shim at $HERMES_HOME/bin/ha-play refuses bare invocations with exit 3. Prevents eval sessions from playing audio in the house (Dec 1, 2026: the M2 MoE eval session and the v5 head-to-head EB4 session both ran the real ~/bin/ha-play unprompted). No disable switch by design. NEVER install in a live home (.hermes, .hermes-3090, .hermes-qwen)."
+author: "Womble for the operator's 3090 bot"
+provides_hooks:
+  - pre_tool_call

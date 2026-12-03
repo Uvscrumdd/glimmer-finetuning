@@ -1,0 +1,7 @@
+#!/bin/bash
+# eval-haplay-guard PATH shim — installed ONLY in eval hermes homes
+# ($HERMES_HOME/bin/ha-play). Hermes appends $HERMES_HOME/bin to the
+# terminal PATH, so in an eval session a bare `ha-play` resolves here
+# instead of ever reaching the real ~/bin/ha-play. Refuses unconditionally.
+echo "ha-play is disabled in eval homes (eval-haplay-guard): playback from eval sessions is not permitted." >&2
+exit 3

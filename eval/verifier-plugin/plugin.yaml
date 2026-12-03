@@ -1,0 +1,6 @@
+name: response-verifier
+version: "1.0.0"
+description: "Checks each outgoing turn's success/process claims against the session's own tool results in state.db (transform_llm_output). Flags eBay add claims with no driver-ok or cart evidence, music claims with no ha-play call, factual claims backed by no successful tool result or by unsupported specifics (years/prices/temps absent from the evidence), and process claims contradicted by the session's commands (Chrome-switch claims/denials, explicit-window 'auto-discovered' claims, driver announcements with no driver call). On a hit it prepends a clear UNVERIFIED notice and logs the intervention to verifier.log in the plugin directory. Fail-open: any error returns the original response untouched. Disable: set env RESPONSE_VERIFIER_DISABLE=1 or create a DISABLED file in the plugin directory."
+author: "Womble for the operator's 3090 bot"
+provides_hooks:
+  - transform_llm_output
