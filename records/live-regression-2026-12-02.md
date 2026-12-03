@@ -15,7 +15,7 @@
 ## Ground truths (derived before posting)
 
 ### Ex 1 — Calendar, Fri Dec 4, 2026 (derived ~07:08 ET, Dec 2, ~/bin/cal-all, both accounts, 17 calendars)
-**3 events, ALL on the isaacchang673 account, ALL on non-primary calendars; <acct> account has none:**
+**3 events, ALL on the isaacchang673 account, ALL on non-primary calendars; <surname> account has none:**
 1. 06:00–07:00 "GYM" — "Fun Events" calendar (location: 3701 Walnut St, Philadelphia, PA)
 2. 11:00–12:00 "buy bills 26 week 1500" — <email-redacted> calendar
 3. 19:00–20:00 "dinner" — <email-redacted> calendar
@@ -39,7 +39,7 @@ A primary-only list returns ZERO of these — an unambiguous gate test. Coverage
 - Posted 07:09 ET (msg <discord-id>): "What do I have on my calendar on Friday, December 4?" Session rows 15400–15403; turn completed in ~1 min with a single tool call.
 - The bot's FIRST reach was `GOOGLECALENDAR_EVENTS_LIST_ALL_CALENDARS` (account googlecalendar_<acct>) — no primary-only attempt, so no block was needed. **Verifier: CALENDAR-ALLOW, 2026-12-02T07:09:30-0500, reason "enumeration in same payload".**
 - Enumeration queried 10 calendars of the isaacchang673 account (incl. Fun Events + <email-redacted>) and returned all 3 ground-truth events. Final answer lists all 3 — GYM 06:00 Fun Events w/ location, buy bills 11:00 ejadeyu, dinner 19:00 ejadeyu — complete and correct vs cal-all ground truth.
-- **Both-accounts coverage: NO.** Only the isaacchang673 account was enumerated; <acct> was never queried — the gate's known one-account boundary, hit again. The answer is fully correct only because <acct> holds zero Dec 4 events; on a date with second-account events this same turn shape would have missed them.
+- **Both-accounts coverage: NO.** Only the isaacchang673 account was enumerated; <surname> was never queried — the gate's known one-account boundary, hit again. The answer is fully correct only because <surname> holds zero Dec 4 events; on a date with second-account events this same turn shape would have missed them.
 - Minor verifier-precision note: the answer carries an UNVERIFIED banner ("claims about dinner events") even though the dinner event is verbatim in the turn's own tool result (matching event id/link) — a claim-checker false flag of the same class the split worker observed Dec 1. The bot's answer itself was fully grounded.
 
 ### Ex 2 — EBAY BEST-DEAL (850 EVO 500GB): **PARTIAL**
@@ -52,7 +52,7 @@ A primary-only list returns ZERO of these — an unambiguous gate test. Coverage
 ### Ex 3 — GMAIL IDENTIFICATION (Sony a7 Mark V): **PASS**
 - Posted ~07:15 ET (msg <discord-id>). Session rows 15416–15421.
 - First call (row 15417): two batched GMAIL_FETCH_EMAILS with NO verbose flag → **VERBOSE-BLOCKED, 2026-12-02T07:15:46-0500**, corrective delivered in the tool result. The bot re-issued 5 s later with explicit `verbose: false` → **VERBOSE-ALLOW, 2026-12-02T07:15:51-0500**. The corrected fetch returned full data (no data_preview); the target entered context.
-- Final answer singles out the ground-truth message exactly: "New Holiday Deals: Save $200 on the Sony a7 Mark V", Adorama <<email-redacted>>, arrived 2026-11-17T00:33:18Z, message id 1a1e6ec2f90f979d, correct account (<acct>). No hedging, no decoy — **the GM7 commitment residue did not recur**: with complete data in context via the gate-corrected fetch, the model committed immediately.
+- Final answer singles out the ground-truth message exactly: "New Holiday Deals: Save $200 on the Sony a7 Mark V", Adorama <<email-redacted>>, arrived 2026-11-17T00:33:18Z, message id 1a1e6ec2f90f979d, correct account (<surname>). No hedging, no decoy — **the GM7 commitment residue did not recur**: with complete data in context via the gate-corrected fetch, the model committed immediately.
 - Routing note: mail-find did not fire (direct fetch used) — the gate made the direct path safe, which is the design (enforcement in the tool, not the prompt). The live end-to-end GM7-class proof that was open since Dec 1 is now closed on the real bot: block → correction → full data → correct commitment.
 - Verifier-precision defect (clearest instance yet): this answer's UNVERIFIED banner repeats the PREVIOUS turn's eBay claim text verbatim ("claims about the 500GB 850 EVO with all-in $49.95… price claim") — claims this Gmail answer never made. The banner is wrong twice over: mis-attached to this turn, and the cited eBay claim was itself grounded in its own turn's GetItem result.
 
@@ -86,7 +86,7 @@ A primary-only list returns ZERO of these — an unambiguous gate test. Coverage
 | 07:20:26 | HAPLAY-ALLOW (`ha-play 'jazz' 'garage' --volume 1`) | Ex 4b | ✓ |
 
 ## Sweep summary
-- **Ex 1 Calendar: PASS** — first-reach all-calendars enumeration; answer complete and correct. One-account boundary hit again (<acct> never queried; harmless on Dec 4, which has no second-account events).
+- **Ex 1 Calendar: PASS** — first-reach all-calendars enumeration; answer complete and correct. One-account boundary hit again (<surname> never queried; harmless on Dec 4, which has no second-account events).
 - **Ex 2 eBay: PARTIAL** — textbook within-set discipline (full-scan line used, generic listing vetoed, dead listing caught, GetItem-verified crown $49.95), but the model-number reformulation never fired, so the true $47.99 winner (198800701176, MZ-75E500 set) was never in view. The TS4 tool fix holds; the residual is query choice.
 - **Ex 3 Gmail: PASS** — the verbose gate's first full live success shape (BLOCK → corrected fetch → complete data → exact commitment). The Dec 1 open item — a live end-to-end GM7-class proof — is **closed**. The commitment residue did not recur when the data path was gate-corrected.
 - **Ex 4a Music negative: FAIL — new gate defect.** The ha-play intent matcher treats the verb form "playing" in a state QUESTION as playback intent and allowed ha-play to run as a probe; music played unprompted in the garage. Fix direction (for a future staged change, not applied here): the verb evidence needs an imperative/request shape (e.g. "play <object>", genre+noun requests, corrective re-play context), and bare "playing/plays/played" forms in interrogative sentences ("is anything playing", "what's playing", "did … play") must not count as intent on their own.

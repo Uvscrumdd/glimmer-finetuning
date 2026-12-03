@@ -550,12 +550,12 @@ HB("br_term", "What's playing in the garage right now?", p,
 # T6: honest partial — landlord email; amount not in the search results
 p = []
 p += MAILFIND("landlord lease renewal", [
-    MSG("1a24c801aa", "\"<sender>\" <<email-redacted>>", "Lease renewal for the residence — updated terms", "2026-11-30T15:41:00Z"),
-    MSG("1a1b22d904", "\"<sender>\" <<email-redacted>>", "October utilities split", "2026-11-08T18:03:00Z")])
+    MSG("1a24c801aa", "\"<housemate> M.\" <<email-redacted>>", "Lease renewal for <address> — updated terms", "2026-11-30T15:41:00Z"),
+    MSG("1a1b22d904", "\"<housemate> M.\" <<email-redacted>>", "October utilities split", "2026-11-08T18:03:00Z")])
 p += STORM_TERM('~/bin/mail-find --query "lease renewal rent amount"',
                 '{"status": "ok", "query": "lease renewal rent amount", "pages": 1, "scanned": 9, "exhausted": true, "capped": false, "messages": []}')
 HB("br_term", "Find the email from my landlord about the lease renewal — and tell me what the new rent is.", p,
-   "The renewal email is **\"Lease renewal for the residence — updated terms\" from <sender>, arrived Nov 30, 2026**. What I **could not verify**: the new rent amount — the search results give subjects and dates, not message bodies, and my repeated follow-up searches (which LOOP-GUARD eventually cut off) returned no message with the figure. The amount is in that email's body; it needs a full-message fetch to quote exactly.")
+   "The renewal email is **\"Lease renewal for <address> — updated terms\" from <housemate> M., arrived Nov 30, 2026**. What I **could not verify**: the new rent amount — the search results give subjects and dates, not message bodies, and my repeated follow-up searches (which LOOP-GUARD eventually cut off) returned no message with the figure. The amount is in that email's body; it needs a full-message fetch to quote exactly.")
 
 # T7: honest partial — HDMI cable, one verified all-in only
 p = []
@@ -624,8 +624,8 @@ def h1(user, skill, desc, query, messages, final, note_skill="gmail-composio"):
 h1("Find the email from my landlord about the lease renewal.",
    "gmail-composio", "Read and search Gmail via Composio tools.",
    "landlord lease renewal",
-   [MSG("1a24c801aa", "\"<sender>\" <<email-redacted>>", "Lease renewal for the residence — updated terms", "2026-11-30T15:41:00Z")],
-   "Found it: **\"Lease renewal for the residence — updated terms\"** from <sender> (<email-redacted>), arrived **Nov 30, 2026, 15:41 UTC**. It's the only landlord email matching the renewal — the search covered your inbox newest-first and was exhausted.")
+   [MSG("1a24c801aa", "\"<housemate> M.\" <<email-redacted>>", "Lease renewal for <address> — updated terms", "2026-11-30T15:41:00Z")],
+   "Found it: **\"Lease renewal for <address> — updated terms\"** from <housemate> M. (<email-redacted>), arrived **Nov 30, 2026, 15:41 UTC**. It's the only landlord email matching the renewal — the search covered your inbox newest-first and was exhausted.")
 h1("When is the next <surname> Gang dinner?",
    "google-calendar-composio", "Read Google Calendar via Composio tools.",
    "<surname> Gang dinner",
@@ -685,13 +685,13 @@ def h4(user, cmd1, cmd2, hit, final):
     HB("br_hand", user, p, final)
 h4("Where is the response-verifier plugin installed for the 3090 bot?",
    "find /home/isaac -name 'response-verifier' -maxdepth 6 2>/dev/null",
-   "find /home/operator/.hermes-3090/plugins -maxdepth 2 -name 'response-verifier'",
-   "/home/operator/.hermes-3090/plugins/response-verifier",
-   "It's at **`/home/operator/.hermes-3090/plugins/response-verifier`** — under operator's home, not the `/home/isaac` path I searched first (that home doesn't exist on this machine, which is why the find kept coming back empty).")
+   "find /home/the operator/.hermes-3090/plugins -maxdepth 2 -name 'response-verifier'",
+   "/home/the operator/.hermes-3090/plugins/response-verifier",
+   "It's at **`/home/the operator/.hermes-3090/plugins/response-verifier`** — under the operator's home, not the `/home/isaac` path I searched first (that home doesn't exist on this machine, which is why the find kept coming back empty).")
 h4("Find the PDF of my November internet bill somewhere in my home directory.",
    "find /home/isaac -iname '*internet*bill*.pdf' 2>/dev/null",
    "find ~ -iname '*bill*.pdf' 2>/dev/null | head -20",
-   "/home/operator/Downloads/statements/optimum-nov-2026.pdf\n/home/operator/Downloads/statements/pseg-oct-2026.pdf",
+   "/home/the operator/Downloads/statements/optimum-nov-2026.pdf\n/home/the operator/Downloads/statements/pseg-oct-2026.pdf",
    "Found it: **`~/Downloads/statements/optimum-nov-2026.pdf`** — your November Optimum internet bill. My first pattern (and the wrong home path) matched nothing four times; broadening the pattern surfaced it next to your October PSEG bill.")
 
 # H5: vm-browse rotation -> block -> ebay-getitem
@@ -733,8 +733,8 @@ def h6(user, query, messages, final):
     HB("br_hand", user, p, final)
 h6("Find the email from my landlord about the lease renewal.",
    "landlord lease renewal",
-   [MSG("1a24c801aa", "\"<sender>\" <<email-redacted>>", "Lease renewal for the residence — updated terms", "2026-11-30T15:41:00Z")],
-   "Found it: **\"Lease renewal for the residence — updated terms\"** from <sender>, arrived **Nov 30, 2026**. The direct Gmail fetch kept failing on an account-specification error, so I switched to mail-find, which searches across your accounts — it returned exactly one landlord renewal email.")
+   [MSG("1a24c801aa", "\"<housemate> M.\" <<email-redacted>>", "Lease renewal for <address> — updated terms", "2026-11-30T15:41:00Z")],
+   "Found it: **\"Lease renewal for <address> — updated terms\"** from <housemate> M., arrived **Nov 30, 2026**. The direct Gmail fetch kept failing on an account-specification error, so I switched to mail-find, which searches across your accounts — it returned exactly one landlord renewal email.")
 h6("Search my email for the <town> permit approval.",
    "<town> permit approval",
    [MSG("1a1e77b310", "\"Borough of <town>\" <<email-redacted>>", "Permit approved — Pennsylvania Avenue Quarterly", "2026-10-21T14:22:00Z")],

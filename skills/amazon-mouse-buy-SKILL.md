@@ -34,7 +34,7 @@ Port / window mapping: **9222 = main Chrome, 9223 = Chrome 2.** Match the window
 
 ## Training — every run is logged, and the score is speed + not getting swatted
 
-the operator's rule (Nov 17, 2026): **plus points for faster add-to-carts and not getting swatted; minus points for slowness and getting swatted.** Every driver run auto-appends a training record to `~/training/amazon-driver-runs.jsonl` on browser-vm (outcome, swatted, duration, reward). The full history is at `~/training/amazon-add-to-cart-runs.jsonl` on server-1050. **Sync the driver's log to server-1050 after a run** (`scp ~/training/amazon-driver-runs.jsonl operator@<tailscale-ip>:~/training/` and append it to the server-1050 file) so Glimmer keeps getting fresh training data. This data is what Glimmer trains on — it is how the bots get faster and stop bumbling.
+the operator's rule (Nov 17, 2026): **plus points for faster add-to-carts and not getting swatted; minus points for slowness and getting swatted.** Every driver run auto-appends a training record to `~/training/amazon-driver-runs.jsonl` on browser-vm (outcome, swatted, duration, reward). The full history is at `~/training/amazon-add-to-cart-runs.jsonl` on server-1050. **Sync the driver's log to server-1050 after a run** (`scp ~/training/amazon-driver-runs.jsonl the operator@<tailscale-ip>:~/training/` and append it to the server-1050 file) so Glimmer keeps getting fresh training data. This data is what Glimmer trains on — it is how the bots get faster and stop bumbling.
 
 What the data says so far (Nov 17, 2026):
 - **Fast + unblocked = good.** The driver does an add in ~30s in one call. The manual flow is slow and token-hungry. Prefer the driver.

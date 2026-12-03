@@ -364,7 +364,7 @@ stays live on v2/v3 except for the eval sessions themselves, which run one at a 
 The Nov 17 pattern, verbatim: backup `~/.hermes-3090/config.yaml` →
 `config.yaml.bak-pre-bigmodel-<date>`; edit `default:` → the candidate tag (the only
 string changed); leases = 0 twice; SIGTERM the exact gateway PID; relaunch identically
-(`HERMES_HOME=/home/operator/.hermes-3090 setsid nohup hermes gateway run`); verify
+(`HERMES_HOME=/home/the operator/.hermes-3090 setsid nohup hermes gateway run`); verify
 Discord connected + verifier plugin registered; live probe through the Discord
 self-test route (one cart question, grounded, 0 flags). **Rollback** is the same
 procedure in reverse against the backup. Tags retained throughout: glimmer-ebay-v2,

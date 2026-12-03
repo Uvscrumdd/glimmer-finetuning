@@ -1,5 +1,5 @@
 #!/bin/bash
-# eval-haplay-guard installer — run ON server-1050 as operator.
+# eval-haplay-guard installer — run ON server-1050 as the operator.
 #
 # Installs, into every EVAL hermes home:
 #   1. plugins/eval-haplay-guard/   — pre_tool_call plugin vetoing any tool
@@ -22,13 +22,13 @@ KIT="$(cd "$(dirname "$0")" && pwd)"
 
 is_live() {
   case "$1" in
-    /home/operator/.hermes|/home/operator/.hermes-3090|/home/operator/.hermes-qwen) return 0 ;;
+    /home/the operator/.hermes|/home/the operator/.hermes-3090|/home/the operator/.hermes-qwen) return 0 ;;
     *) return 1 ;;
   esac
 }
 
 installed=0
-for home in /home/operator/.hermes-3090-*; do
+for home in /home/the operator/.hermes-3090-*; do
   [ -d "$home" ] || continue
   if is_live "$home"; then
     echo "SKIP live home: $home"

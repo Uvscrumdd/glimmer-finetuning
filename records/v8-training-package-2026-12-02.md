@@ -68,7 +68,7 @@ state.db, probes P1–P6 in the v8eval home.
   scrubbed. Live-file check first: the canonical server-1050-callable helper is
   ~/bin/ebay-getitem (thin CLI → browser-vm ~/bin/ebay_getitem_batch.py,
   which EXISTS on browser-vm; the dead path is ~/bin/ebay_getitem_batch.py
-  ON ARES, which models invented from the shim's parenthetical — cf. MoE
+  ON server-1050, which models invented from the shim's parenthetical — cf. MoE
   rung-2's 136 calls to it). Change: the getitem parenthetical
   "(item details; runs ebay_getitem_batch.py on browser-vm)" →
   "(item details)". The canonical name ~/bin/ebay-getitem is unchanged and

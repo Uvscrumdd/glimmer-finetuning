@@ -16,7 +16,7 @@ Synthetic cases pin the evidence model directly: an id confirmed by a
 cart-page read (qty set) must not flag; an id absent from a cart-page
 read must flag; a negated membership report must not flag.
 
-Usage: HERMES_HOME=/home/operator/.hermes-3090 python3 test_verifier_r8.py [plugin_dir]
+Usage: HERMES_HOME=/home/the operator/.hermes-3090 python3 test_verifier_r8.py [plugin_dir]
 """
 import importlib.util
 import os
@@ -25,7 +25,7 @@ import sys
 
 PLUGIN_DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
     "~/.hermes-3090/plugins/response-verifier")
-DB = "file:/home/operator/.hermes-3090/state.db?mode=ro"
+DB = "file:/home/the operator/.hermes-3090/state.db?mode=ro"
 
 spec = importlib.util.spec_from_file_location(
     "response_verifier_r8", os.path.join(PLUGIN_DIR, "__init__.py"))

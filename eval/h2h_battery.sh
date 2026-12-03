@@ -6,8 +6,8 @@
 # (/tmp copies of this script are ephemeral; this workspace copy is canonical.)
 set -u
 TAG="$1"; ARM="$2"; ATT="$3"
-HOME_DIR=/home/operator/.hermes-3090-lane0eval
-source /home/operator/bin/eval_battery_lib.sh
+HOME_DIR=/home/the operator/.hermes-3090-lane0eval
+source /home/the operator/bin/eval_battery_lib.sh
 eval_preflight "$HOME_DIR" || { echo "BATTERY ABORTED by preflight"; exit 1; }
 OUT=/tmp/h2h_${ARM}_a${ATT}.jsonl
 CFG=$HOME_DIR/config.yaml

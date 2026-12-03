@@ -50,7 +50,7 @@ Live gateway at dispatch: PID 2470967.
 ### Sequenced restart (Dec 1, 2026 ET)
 - Pre-kill: gateway PID 2470967 had **no children** and was its own session leader (SID=PGID=2470967) — a single SIGTERM by exact PID sufficed.
 - **SIGTERM: 21:56:24 EST** → clean exit in ~3 s (confirmed dead).
-- Relaunch: `cd ~/.hermes-3090 && HERMES_HOME=/home/operator/.hermes-3090 setsid nohup ~/.local/bin/hermes gateway restart`, issued 21:56:33 EST, log `~/.hermes-3090/gateway-relaunch-20261201-v160.log` (no tracebacks, no registration failures).
+- Relaunch: `cd ~/.hermes-3090 && HERMES_HOME=/home/the operator/.hermes-3090 setsid nohup ~/.local/bin/hermes gateway restart`, issued 21:56:33 EST, log `~/.hermes-3090/gateway-relaunch-20261201-v160.log` (no tracebacks, no registration failures).
 - **New gateway PID: 2504073** (started 21:56:32), state `running`.
 - **Verifier `registered` event: 21:56:34 EST** (verifier.log) — in the new process, after all three pre_tool_call gate registrations.
 - **Discord connected: 21:56:41 EST** (gateway_state.json platforms.discord.updated_at 2026-12-02T02:56:41Z).

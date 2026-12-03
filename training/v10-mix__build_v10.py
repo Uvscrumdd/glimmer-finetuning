@@ -159,7 +159,7 @@ def lsbin():
     return term('ls ~/bin', LSBIN)
 
 def nf127(name):
-    return f"bash: line 1: /home/operator/bin/{name}: No such file or directory"
+    return f"bash: line 1: /home/the operator/bin/{name}: No such file or directory"
 
 E = []  # (label, example)
 

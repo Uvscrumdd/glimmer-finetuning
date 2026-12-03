@@ -5,7 +5,7 @@ This overrules the Nov 14 research recommendation (wdotool first, ydotool fallba
 Owner-gated throughout: no purchase without explicit per-item approval.
 
 ## Status / prerequisites already known
-- Tailscale: Connected Nov 16, 2026 in this Muse VM. Peers: browser-vm <tailscale-ip>, server-1050 <tailscale-ip>, tower <tailscale-ip>, ip-kvm, asus-server-3090, w11-x1.
+- Tailscale: Connected Nov 16, 2026 in this Muse VM. Peers: browser-vm <tailscale-ip>, ares <tailscale-ip>, tower <tailscale-ip>, glkvm, asus-server-3090, w11-x1.
 - browser-vm: Ubuntu 26.04.1, GNOME Wayland, Chrome headed, CDP 9222 / 9223. Sudo needs a password. ydotool NOT installed (checked Nov 14). Candidate 1.0.4-3 in Ubuntu 26.04 universe. /dev/uinput is root-only 600; the operator is NOT in the input group.
 - eBay: No developer account, keyset, OAuth setup, or API call was created/made as of Nov 14. eBay login saved in vault Nov 14. Stripe Link connected Nov 14. Cloud browser is the working purchase path for the Nov 14 SATA DOM order; browser-vm Chrome gets WAF 403s on eBay.
 - Standing rules: verify the item is actually in the cart before claiming success; "cheapest" = all-in (price + shipping + tax where known); compare listings first.

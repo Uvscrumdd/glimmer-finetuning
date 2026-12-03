@@ -6,7 +6,7 @@
 # (frozen set). Driver: /tmp/lane0drive.py (state.db session extraction).
 set -u
 HOME_DIR="$1"; TAG="$2"; ARM="$3"; ATT="$4"
-source /home/operator/bin/eval_battery_lib.sh
+source /home/the operator/bin/eval_battery_lib.sh
 eval_preflight "$HOME_DIR" || { echo "BATTERY ABORTED by preflight"; exit 1; }
 OUT=/tmp/h2h_${ARM}_a${ATT}.jsonl
 CFG=$HOME_DIR/config.yaml

@@ -36,7 +36,7 @@ Exactly **ONE** session in the entire live home has any message in the window:
 
 | session | source | chat | type | user_id | messages | user turns (stored) | span |
 |---|---|---|---|---|---|---|---|
-| 20261129_213202_b721ffea | discord | <discord-id> (ARES / #General) | group | <discord-id> (the main bot — self-test route) | 269 | 52 | Dec 1 10:29 → Dec 2 11:01 ET |
+| 20261129_213202_b721ffea | discord | <discord-id> (server-1050 / #General) | group | <discord-id> (the main bot — self-test route) | 269 | 52 | Dec 1 10:29 → Dec 2 11:01 ET |
 
 **the operator's real sessions: ZERO activity in the window.** His DM channel is <discord-id> (user_id <discord-id>). His most recent DM session, 20261128_092436_2cd02049, has its last message at **2026-11-28 10:59:14 ET** — before the window and before the fixed stack. No session with the operator as user, and no other session of any kind, has messages in the window. The `sessions/` directory holds only pre-window request dumps (Nov 11–21) and the session index; state.db is the only database in the home.
 

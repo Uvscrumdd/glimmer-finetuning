@@ -272,9 +272,9 @@ for i, (m, cid) in enumerate(call_turns(S_W922)):
         _r2.append(tool(cid, "/home/isaac/playwright-venv/bin/python: can't open file "
                               "'/home/isaac/bin/vm_browse.py': [Errno 2] No such file or directory"))
     elif i == 5:
-        _r2.append(tool(cid, '-rwxrwxr-x 1 operator operator 1774 Nov 14 21:55 '
-                              '/home/operator/bin/vm-browse | -rwxrwxr-x 1 operator operator '
-                              '1914 Nov 14 21:57 /home/operator/bin/vm-ensure'))
+        _r2.append(tool(cid, '-rwxrwxr-x 1 the operator the operator 1774 Nov 14 21:55 '
+                              '/home/the operator/bin/vm-browse | -rwxrwxr-x 1 the operator the operator '
+                              '1914 Nov 14 21:57 /home/the operator/bin/vm-ensure'))
     else:
         _r2.append(vm_tool(cid, tm.get('url'), tm.get('http'), EX[_r2_keys[i]]))
 _r2.append(asst_text(final_text(S_W922)))

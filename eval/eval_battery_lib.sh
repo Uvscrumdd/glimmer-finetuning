@@ -1,7 +1,7 @@
 #!/bin/bash
 # eval_battery_lib.sh — eval-launch hardening for hermes homes on server-1050.
 # Canonical copy: ~/workspace/training-data/eval_battery_lib.sh (this file).
-# Installed on server-1050 at: /home/operator/bin/eval_battery_lib.sh
+# Installed on server-1050 at: /home/the operator/bin/eval_battery_lib.sh
 # Full write-up: ~/workspace/training-data/eval-gateway-env-hardening-2026-12-01.md
 #
 # WHY THIS EXISTS (root cause, Dec 1 2026): hermes 0.22.7 clients (`hermes chat`,
@@ -9,7 +9,7 @@
 # hermes_cli.gateway_runtime.ensure_gateway_runtime(home, idle_exit=True).
 # That gateway loads its platform credentials from the HOME's .env — process-env
 # stripping alone does NOT stop it. An eval home copied from the live 3090 home
-# therefore connects to Discord AS THE LIVE BOT ("ARES | 3090FE"), and because a
+# therefore connects to Discord AS THE LIVE BOT ("server-1050 | 3090FE"), and because a
 # connected adapter counts as work, the 600s unmanaged idle-exit never fires.
 # This happened twice on Dec 1 (lane0eval ~10:05 ET; v6eval 18:14 + 18:32 ET,
 # the second rogue even after the first was killed, re-triggered by the next
@@ -31,7 +31,7 @@
 #     self-test (synthetic DISCORD_BOT_TOKEN) leaks.
 
 # The only homes allowed to run a Discord-connected gateway.
-EVAL_LIVE_HOMES="/home/operator/.hermes /home/operator/.hermes-qwen /home/operator/.hermes-3090"
+EVAL_LIVE_HOMES="/home/the operator/.hermes /home/the operator/.hermes-qwen /home/the operator/.hermes-3090"
 
 # Platform-credential lines in a home .env (ERE; matched on variable names only).
 EVAL_CRED_RE='^(DISCORD|TELEGRAM|SLACK|WHATSAPP|MATRIX|SIGNAL)_[A-Z0-9_]*=|^[A-Z0-9_]*_(BOT_TOKEN|BOT_SECRET|ACCESS_TOKEN)='
@@ -60,7 +60,7 @@ eval_scan_gateways() {
           run|restart|start)
             if [ "$home" = "__hermes__" ]; then
               home=$(tr '\0' '\n' < "$proc/environ" 2>/dev/null | sed -n 's/^HERMES_HOME=//p' | head -1)
-              echo "$pid ${home:-/home/operator/.hermes}"
+              echo "$pid ${home:-/home/the operator/.hermes}"
             fi
             ;;
         esac
@@ -98,8 +98,8 @@ eval_neutralize_home() {
 eval_run_clean() {
   local home="$1"; shift
   env -i \
-    PATH=/home/operator/.local/bin:/usr/local/bin:/usr/bin:/bin \
-    HOME=/home/operator USER=operator LOGNAME=operator \
+    PATH=/home/the operator/.local/bin:/usr/local/bin:/usr/bin:/bin \
+    HOME=/home/the operator USER=the operator LOGNAME=the operator \
     LANG=C.UTF-8 TERM=xterm \
     HERMES_HOME="$home" \
     "$@"

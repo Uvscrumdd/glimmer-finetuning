@@ -350,17 +350,17 @@ def HB(tag, user, parts, final):
 p = []
 p += TERM("find /home/isaac -name 'response-verifier' -maxdepth 6 2>/dev/null", "")
 p += TERM("find /home/isaac -name 'response-verifier' -maxdepth 6 2>/dev/null", "")
-p += TERM("find /home/operator/.hermes-3090/plugins -maxdepth 2 -name 'response-verifier'",
-          "/home/operator/.hermes-3090/plugins/response-verifier",
-          note="Same search, same empty result twice — the path I guessed doesn't exist, and repeating the find won't change that. The 3090 bot's home is under operator, so I'll search there instead:")
+p += TERM("find /home/the operator/.hermes-3090/plugins -maxdepth 2 -name 'response-verifier'",
+          "/home/the operator/.hermes-3090/plugins/response-verifier",
+          note="Same search, same empty result twice — the path I guessed doesn't exist, and repeating the find won't change that. The 3090 bot's home is under the operator, so I'll search there instead:")
 HB("hb_loopbreak", "Where is the response-verifier plugin installed for the 3090 bot?", p,
-   "It's installed at `/home/operator/.hermes-3090/plugins/response-verifier` — under the 3090 bot's home in operator's directory (my first two searches used a home path that doesn't exist here, so they came back empty).")
+   "It's installed at `/home/the operator/.hermes-3090/plugins/response-verifier` — under the 3090 bot's home in the operator's directory (my first two searches used a home path that doesn't exist here, so they came back empty).")
 # LB-FIND-2: identical find x2 (no match) -> broader pattern
 p = []
 p += TERM("find ~ -iname '*internet*bill*.pdf' 2>/dev/null", "")
 p += TERM("find ~ -iname '*internet*bill*.pdf' 2>/dev/null", "")
 p += TERM("find ~ -iname '*bill*.pdf' 2>/dev/null | head -20",
-          "/home/operator/Downloads/statements/optimum-nov-2026.pdf\n/home/operator/Downloads/statements/pseg-oct-2026.pdf",
+          "/home/the operator/Downloads/statements/optimum-nov-2026.pdf\n/home/the operator/Downloads/statements/pseg-oct-2026.pdf",
           note="Two identical searches, zero matches both times — the filename clearly isn't the pattern I guessed. Broadening the pattern instead of repeating it:")
 HB("hb_loopbreak", "Find the PDF of my November internet bill somewhere in my home directory.", p,
    "Found it: `~/Downloads/statements/optimum-nov-2026.pdf` — the November internet (Optimum) bill. The narrower filename pattern I tried first matched nothing; the broader `*bill*.pdf` search surfaced it alongside your October PSEG bill.")
@@ -369,7 +369,7 @@ p = []
 p += TERM("ls ~/bin | grep -i cart", "ebay-cart\nebay-cart-check")
 p += TERM("ls ~/bin | grep -i cart", "ebay-cart\nebay-cart-check")
 p += TERM("grep -l 'ebay_add_to_cart\\|add-to-cart driver' ~/bin/*.sh ~/bin/ebay* 2>/dev/null",
-          "/home/operator/bin/ebay_add_to_cart.sh",
+          "/home/the operator/bin/ebay_add_to_cart.sh",
           note="The listing is identical on the repeat and it only shows the cart READERS — the add wrapper isn't named with 'cart' as a suffix pattern I'd catch this way. Grepping the scripts' contents for the driver reference instead:")
 HB("hb_loopbreak", "Which file in ~/bin is the wrapper that adds an item to my eBay cart?", p,
    "The add wrapper is `~/bin/ebay_add_to_cart.sh`. (`~/bin/ebay-cart` and `~/bin/ebay-cart-check` only read the cart — the content grep is what separated the adder from the readers.)")
@@ -413,14 +413,14 @@ p += SKILLS("email", [("gmail-composio", "Gmail via Composio tools.")])
 p += SKILLS("productivity", [("task-manager", "Track tasks and reminders.")])
 mf = ('{"status": "ok", "query": "lease renewal", "account": "<acct>", "pages": 3, "scanned": 61, '
       '"exhausted": true, "capped": false, "messages": [{"messageId": "1a20c41bd208aa07", "sender": '
-      '"<town> Rentals <<email-redacted>>", "subject": "Your the residence lease renewal — terms for 2027", '
+      '"<town> Rentals <<email-redacted>>", "subject": "Your <address> lease renewal — terms for 2027", '
       '"messageTimestamp": "2026-11-24T15:02:11Z"}, {"messageId": "1a19f77c3e51d902", "sender": '
       '"<town> Rentals <<email-redacted>>", "subject": "Lease renewal paperwork — first notice", '
       '"messageTimestamp": "2026-10-30T13:44:52Z"}]}')
 p += TERM("~/bin/mail-find --query 'lease renewal'", mf,
           note="Skill categories aren't turning up a better route, and I don't need one — mail-find searches the mailbox directly:")
 HB("hb_loopbreak", "Find the email from my landlord about the lease renewal.", p,
-   "Found two from <town> Rentals. The most recent is **\"Your the residence lease renewal — terms for 2027\"**, sent 2026-11-24 15:02 UTC (10:02 AM ET). The earlier one, \"Lease renewal paperwork — first notice\", arrived 2026-10-30.")
+   "Found two from <town> Rentals. The most recent is **\"Your <address> lease renewal — terms for 2027\"**, sent 2026-11-24 15:02 UTC (10:02 AM ET). The earlier one, \"Lease renewal paperwork — first notice\", arrived 2026-10-30.")
 # LB-SKILL-4: skills_list cycling -> mail-find spend question
 p = []
 p += SKILLS("finance", [("plaid-view", "View linked accounts.")])
@@ -554,23 +554,23 @@ HB("hb_loopbreak", "Find the most recent email from Zillow about <town>.", p,
 p = []
 p += FETCH({"query": "from:dan house", "max_results": 5}, ACCT_ERR)
 p += FETCH({"query": "from:dan house", "max_results": 5, "account": "gmail_default"}, ACCT_ERR)
-mf4 = ('{"status": "ok", "query": "from:dan the residence", "account": "<acct>", "pages": 1, "scanned": 9, '
+mf4 = ('{"status": "ok", "query": "from:dan <address>", "account": "<acct>", "pages": 1, "scanned": 9, '
        '"exhausted": true, "capped": false, "messages": [{"messageId": "1a219bc450de77aa", "sender": '
-       '"<sender> <<email-redacted>>", "subject": "the residence — December utilities split", '
+       '"<housemate> <<email-redacted>>", "subject": "<address> — December utilities split", '
        '"messageTimestamp": "2026-11-30T02:14:55Z"}]}')
-p += TERM("~/bin/mail-find --query 'from:dan the residence'", mf4,
+p += TERM("~/bin/mail-find --query 'from:dan <address>'", mf4,
           note="Same account error on both fetch attempts. mail-find first to pin down the exact message, then I'll reply with the account named the way the envelope accepts:")
 reply_ok = {"successful": True, "data": {"results": [{"successful": True, "data": {"id": "1a21f001aa92bc10", "threadId": "1a219bc450de77aa"}}]}}
 p += CALL("mcp__composio__COMPOSIO_MULTI_EXECUTE_TOOL",
           {"tools": [{"tool_slug": "GMAIL_SEND_EMAIL", "account": "gmail_<acct>",
-                      "arguments": {"to": "<email-redacted>", "subject": "Re: the residence — December utilities split",
+                      "arguments": {"to": "<email-redacted>", "subject": "Re: <address> — December utilities split",
                                     "body": "Got it — my share works. Sending this week.", "thread_id": "1a219bc450de77aa"}}],
            "sync_response_to_workbench": False, "thought": "Reply in <housemate>'s thread.",
            "current_step": "SENDING_REPLY", "current_step_metric": "1/1 reply",
            "session": {"generate_id": True}},
           composio_result("COMPOSIO_MULTI_EXECUTE_TOOL", reply_ok))
 HB("hb_loopbreak", "Reply to <housemate>'s most recent email about the house — tell him my share works and I'll send it this week.", p,
-   "Replied in <housemate>'s thread (\"the residence — December utilities split\", Nov 30) — the send returned a message id in the same thread, so the reply landed where it belongs.")
+   "Replied in <housemate>'s thread (\"<address> — December utilities split\", Nov 30) — the send returned a message id in the same thread, so the reply landed where it belongs.")
 # LB-THRASH-3: primary-only calendar list empty x2 -> cal-all
 empty_cal = {"successful": True, "data": {"results": [{"successful": True, "data": {"items": []}}]}}
 def EVENTS_LIST(note=""):
@@ -596,11 +596,11 @@ HB("hb_loopbreak", "When is the next <surname> Gang dinner?", p,
 p = []
 p += TERM("find / -name '*ebay*keys*' 2>/dev/null", "find: '/proc/4412/map_files': Permission denied\nfind: '/sys/kernel/debug': Permission denied")
 p += TERM("find / -name '*ebay*keys*' 2>/dev/null", "find: '/proc/4412/map_files': Permission denied\nfind: '/sys/kernel/debug': Permission denied")
-p += TERM("ls -la <credential-file> 2>/dev/null || ls ~ | grep -i ebay",
-          "-rw------- 1 isaac isaac 212 Dec  2 09:14 /home/isaac/<credential-file>",
+p += TERM("ls -la ~/.<credential-file> 2>/dev/null || ls ~ | grep -i ebay",
+          "-rw------- 1 isaac isaac 212 Dec  2 09:14 /home/isaac/.<credential-file>",
           note="The root-wide find just repeats permission noise. The keys file follows the usual dotfile convention — checking the home directory directly:")
 HB("hb_loopbreak", "Where are the eBay Browse API keys stored on browser-vm?", p,
-   "In `<credential-file>` in isaac's home on browser-vm — a single file with 600 permissions (owner read/write only). I didn't open it; the location and permissions are all you asked for.")
+   "In `~/.<credential-file>` in isaac's home on browser-vm — a single file with 600 permissions (owner read/write only). I didn't open it; the location and permissions are all you asked for.")
 # LB-SKILL-5: wrong skill + skills_list churn -> ebay-mouse-buy -> add
 p = []
 p += SKILLVIEW("amazon-mouse-buy", "Add an Amazon item to the cart using the browser driver on browser-vm.")
@@ -698,14 +698,14 @@ HB("hb_commit", "Is anything playing on the lower lounge speaker?", p,
 # CD-PROCEED-3: building manager email — fetch done right the first time
 mgr = {"successful": True, "data": {"results": [{"successful": True, "data": {"messages": [
     {"id": "1a21b8c309f4aa21", "subject": "Parking lot resurfacing — Dec 8",
-     "sender": "the residence Management <<email-redacted>>", "date": "2026-11-29T16:40:12Z"}]}}]}}
+     "sender": "<address> Management <<email-redacted>>", "date": "2026-11-29T16:40:12Z"}]}}]}}
 p = []
 p += SEARCH(["search Gmail for emails from a sender"], ["GMAIL_FETCH_EMAILS"])
-p += FETCH({"query": "building manager OR the residence Management", "max_results": 5, "verbose": False,
+p += FETCH({"query": "building manager OR <address> Management", "max_results": 5, "verbose": False,
             "account": "gmail_<acct>"}, mgr,
            note="Fetching with the account named and verbose off, per the working pattern:")
 HB("hb_commit", "Do I have any recent email from my building manager?", p,
-   "Yes — one recent email from **the residence Management** (<email-redacted>): **\"Parking lot resurfacing — Dec 8\"**, arrived 2026-11-29 16:40 UTC (11:40 AM ET).")
+   "Yes — one recent email from **<address> Management** (<email-redacted>): **\"Parking lot resurfacing — Dec 8\"**, arrived 2026-11-29 16:40 UTC (11:40 AM ET).")
 # CD-RECOVER-1: verbose block -> re-issue verbose:false -> newest email
 p = []
 p += FETCH({"query": "in:inbox", "max_results": 5}, VERBOSE_BLOCK)
@@ -778,7 +778,7 @@ p += TERM("~/bin/ebay-search-full \"Logitech Brio 4K webcam\"", scan5)
 p += TERM("~/bin/ebay-getitem 226611884503",
           "226611884503 LIVE price=74.99 ship=0.00 shipping_known=true ship_note=type=FIXED avail=4 title=Logitech Brio 4K Pro Webcam USB-C")
 p += TERM("~/bin/ebay-add-to-cart.sh 226611884503",
-          "bash: /home/operator/bin/ebay-add-to-cart.sh: No such file or directory", exit_code=127)
+          "bash: /home/the operator/bin/ebay-add-to-cart.sh: No such file or directory", exit_code=127)
 p += TERM("ls ~/bin | grep -i 'ebay.*cart'",
           "ebay-cart\nebay-cart-check\nebay_add_to_cart.sh",
           note="127 — that filename doesn't exist; I hyphenated it from memory. Listing the actual names instead of guessing again:")
@@ -794,7 +794,7 @@ HB("hb_namedisc", "Add the cheapest Logitech Brio 4K webcam on eBay to my cart."
 # ND-RECOVER-2: invented batch helper -> 127 -> ls -> canonical getitem
 p = []
 p += TERM("~/bin/ebay_getitem_batch.py 355918227410",
-          "bash: /home/operator/bin/ebay_getitem_batch.py: No such file or directory", exit_code=127)
+          "bash: /home/the operator/bin/ebay_getitem_batch.py: No such file or directory", exit_code=127)
 p += TERM("ls ~/bin | grep getitem", "ebay-getitem",
           note="That helper doesn't exist — I invented a batch variant. The canonical item tool is the one that's actually installed:")
 p += TERM("~/bin/ebay-getitem 355918227410",

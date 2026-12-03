@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline acceptance tests for the response-verifier plugin against state.db history.
 
-Usage: HERMES_HOME=/home/operator/.hermes-3090 python3 test_verifier.py [plugin_dir]
+Usage: HERMES_HOME=/home/the operator/.hermes-3090 python3 test_verifier.py [plugin_dir]
 """
 import importlib.util
 import os
@@ -10,7 +10,7 @@ import sys
 
 PLUGIN_DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
     "~/.hermes-3090/plugins/response-verifier")
-DB = "file:/home/operator/.hermes-3090/state.db?mode=ro"
+DB = "file:/home/the operator/.hermes-3090/state.db?mode=ro"
 
 spec = importlib.util.spec_from_file_location(
     "response_verifier", os.path.join(PLUGIN_DIR, "__init__.py"))

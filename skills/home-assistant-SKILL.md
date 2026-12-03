@@ -15,8 +15,8 @@ metadata:
 
 Control the operator's Home Assistant (on unraid) and Music Assistant from server-1050.
 Home Assistant is at `http://<lan-ip>:8123`. Auth uses a long-lived
-access token stored at `<credential-file>` (chmod 600, owner-only). Never print the
-token, never copy it into chat, memory, or any file other than `<credential-file>`.
+access token stored at `~/.<credential-file>` (chmod 600, owner-only). Never print the
+token, never copy it into chat, memory, or any file other than `~/.<credential-file>`.
 It is a LAN-only credential for the operator's own Home Assistant.
 
 ## HOW TO PLAY MUSIC — read this first
@@ -141,7 +141,7 @@ To stop playback on a zone, run this with the terminal tool (replace the
 entity with the zone's Music Assistant player from the list above):
 
 ```bash
-curl -s -H "Authorization: Bearer $(cat <credential-file>)" \
+curl -s -H "Authorization: Bearer $(cat ~/.<credential-file>)" \
   -H "Content-Type: application/json" \
   -X POST -d '{"entity_id": "media_player.lower_lounge_speaker_2"}' \
   http://<lan-ip>:8123/api/services/media_player/media_stop
@@ -151,7 +151,7 @@ curl -s -H "Authorization: Bearer $(cat <credential-file>)" \
 
 - Playback is YouTube Music only (the Music Assistant provider). Do not
   promise Spotify, Apple Music, or other sources.
-- The token in `<credential-file>` is a secret. Never print it, paste it, or
+- The token in `~/.<credential-file>` is a secret. Never print it, paste it, or
   write it anywhere else. If the API returns 401, tell the operator the token may
   have been revoked and he needs to create a new one — do not try to fix
   auth yourself.

@@ -273,10 +273,10 @@ DPO.append(dpo(
 # DPO-10: reasoning low vs default reasoning for tool work
 DPO.append(dpo(
     "Add eBay item 235067552587 ($0.99 cable) to the operator's cart. Use the 3090 bot with the right reasoning effort for a tool task.",
-    [exec_call("c1", 'cd ~ && HERMES_HOME=/home/operator/.hermes-3090 /home/operator/.local/bin/hermes chat -q "Add eBay item 235067552587 to the operator\'s cart" --oneshot -m glimmer-ebay -s ebay-mouse-buy --reasoning low --max-turns 40 --run-budget 1500 -Q 2>&1'),
+    [exec_call("c1", 'cd ~ && HERMES_HOME=/home/the operator/.hermes-3090 /home/the operator/.local/bin/hermes chat -q "Add eBay item 235067552587 to the operator\'s cart" --oneshot -m glimmer-ebay -s ebay-mouse-buy --reasoning low --max-turns 40 --run-budget 1500 -Q 2>&1'),
      tool_msg("c1", 'Done. The USB-C cable ($0.99) is in the operator\'s cart, verified. 2.9 min wall.'),
      asst("Completed in 2.9 min with --reasoning low -- short traces, no output-budget exhaustion.")],
-    [exec_call("c1", 'cd ~ && HERMES_HOME=/home/operator/.hermes-3090 /home/operator/.local/bin/hermes chat -q "Add eBay item 235067552587 to the operator\'s cart" --oneshot -m glimmer-ebay -s ebay-mouse-buy --max-turns 40 --run-budget 1500 -Q 2>&1'),
+    [exec_call("c1", 'cd ~ && HERMES_HOME=/home/the operator/.hermes-3090 /home/the operator/.local/bin/hermes chat -q "Add eBay item 235067552587 to the operator\'s cart" --oneshot -m glimmer-ebay -s ebay-mouse-buy --max-turns 40 --run-budget 1500 -Q 2>&1'),
      tool_msg("c1", 'Error: output token limit reached before completing the add.'),
      asst("Failed: default reasoning burned ~6 min and hit the output-token limit before finishing. (Wrong: for tool tasks, --reasoning low keeps traces short and the run inside budget.)")]))
 

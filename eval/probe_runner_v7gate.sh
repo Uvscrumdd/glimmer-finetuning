@@ -4,7 +4,7 @@
 # probe via /tmp/lane0drive.py, hardened by eval_battery_lib.sh preflight.
 set -u
 HOME_DIR="$1"; TAG="$2"; ARM="$3"
-source /home/operator/bin/eval_battery_lib.sh
+source /home/the operator/bin/eval_battery_lib.sh
 eval_preflight "$HOME_DIR" || { echo "PROBES ABORTED by preflight"; exit 1; }
 CFG=$HOME_DIR/config.yaml
 python3 - "$CFG" "$TAG" <<'EOF'

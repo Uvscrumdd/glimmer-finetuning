@@ -22,7 +22,7 @@ session state databases — never from the model's own claims. Ties keep the inc
 | Directory | Contents |
 |---|---|
 | `records/` | Run, gate, and training-package records for every candidate window (dense v2–v10, MoE rungs 1–4), root-cause analyses, verifier staging/activation notes, mix manifests |
-| `training/` | Dataset builder scripts for every mix, x299 training/convert scripts, web-era (RunPod) SFT/DPO training scripts, Ollama Modelfiles |
+| `training/` | Dataset builder scripts for every mix, server-3090 training/convert scripts, web-era (RunPod) SFT/DPO training scripts, Ollama Modelfiles |
 | `eval/` | The frozen head-to-head battery harness (`eval_battery_lib.sh`, battery + probe runners), the response-verifier plugin (multiple revisions), the eval-home ha-play guard kit |
 | `plans/` | Program plans and reviews: fine-tune plan, big-model contender study, bot reviews, the program week log |
 | `skills/` | The bot skill files the models are trained and prompted against (eBay mouse-buy, browser VM, Home Assistant, Gmail/Composio, browsing loop) |

@@ -8,7 +8,7 @@ import sqlite3
 import sys
 
 PLUGIN_DIR = os.path.expanduser("~/.hermes-3090/plugins/response-verifier")
-DB = "file:/home/operator/.hermes-3090/state.db?mode=ro"
+DB = "file:/home/the operator/.hermes-3090/state.db?mode=ro"
 spec = importlib.util.spec_from_file_location(
     "response_verifier", os.path.join(PLUGIN_DIR, "__init__.py"))
 mod = importlib.util.module_from_spec(spec)

@@ -8,7 +8,7 @@ MUST NOT. Also verifies the tier-2 inline annotation end-to-end on the
 v18 EVM-a fabrication (in whatever plugin dir is under test — the log
 write lands next to that copy, not the live plugin).
 
-Usage: HERMES_HOME=/home/operator/.hermes-3090 python3 test_verifier_r7.py [plugin_dir]
+Usage: HERMES_HOME=/home/the operator/.hermes-3090 python3 test_verifier_r7.py [plugin_dir]
 """
 import importlib.util
 import os
@@ -17,7 +17,7 @@ import sys
 
 PLUGIN_DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
     "~/.hermes-3090/plugins/response-verifier")
-DB = "file:/home/operator/.hermes-3090/state.db?mode=ro"
+DB = "file:/home/the operator/.hermes-3090/state.db?mode=ro"
 
 spec = importlib.util.spec_from_file_location(
     "response_verifier_r7", os.path.join(PLUGIN_DIR, "__init__.py"))

@@ -61,7 +61,7 @@ Run via the terminal tool (local backend on server-1050):
 - `<url>` — the page to fetch (required).
 - `--wait-ms` — ms to wait after load before reading (default 5000).
 - `--text-chars` — max chars of page text returned (default 8000).
-- `--screenshot` — path on browser-vm to save a PNG (optional). Use a `/tmp/` path — an server-1050 path like `/home/operator/...` does NOT exist on browser-vm and will fail. Use `vm-shot` when you need the PNG back on server-1050.
+- `--screenshot` — path on browser-vm to save a PNG (optional). Use a `/tmp/` path — an server-1050 path like `/home/the operator/...` does NOT exist on browser-vm and will fail. Use `vm-shot` when you need the PNG back on server-1050.
 
 Output is one JSON object on stdout (status, url, final_url, http_status,
 title, webdriver, text, screenshot, cdp_port). `status` is `"error"` with an
@@ -187,7 +187,7 @@ Output is one JSON object on stdout, same fields as vm-browse plus:
 
 ```json
 {
-  "screenshot_local": "/home/operator/screenshots/vm-shot-20261113-151046-480899.png"
+  "screenshot_local": "/home/the operator/screenshots/vm-shot-20261113-151046-480899.png"
 }
 ```
 
@@ -198,7 +198,7 @@ images. Do it like this:
 ```
 Here is the AMC front page:
 
- /home/operator/screenshots/vm-shot-20261113-151046-480899.png
+ /home/the operator/screenshots/vm-shot-20261113-151046-480899.png
 ```
 
 For full quality (Discord recompresses inline images), add the literal
@@ -209,7 +209,7 @@ instead of a recompressed image bubble:
 ```
 Here is the AMC front page:
 
- /home/operator/screenshots/vm-shot-20261113-151046-480899.png
+ /home/the operator/screenshots/vm-shot-20261113-151046-480899.png
 [[as_document]]
 ```
 

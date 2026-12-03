@@ -4,9 +4,9 @@ pre-split SKILL.md (live home) plus the four eval-only fold-ins.
 Run on server-1050. No content is reworded; slices are copied byte-for-byte."""
 import re, os
 
-LIVE = '/home/operator/.hermes-3090/skills/web/ebay-mouse-buy/SKILL.md'
-LANE = '/home/operator/.hermes-3090-lane0eval/skills/web/ebay-mouse-buy/SKILL.md'
-V2B  = '/home/operator/.hermes-3090-v2base/skills/web/ebay-mouse-buy/SKILL.md'
+LIVE = '/home/the operator/.hermes-3090/skills/web/ebay-mouse-buy/SKILL.md'
+LANE = '/home/the operator/.hermes-3090-lane0eval/skills/web/ebay-mouse-buy/SKILL.md'
+V2B  = '/home/the operator/.hermes-3090-v2base/skills/web/ebay-mouse-buy/SKILL.md'
 OUT  = '/tmp/ebay-split-build/references/'
 os.makedirs(OUT, exist_ok=True)
 

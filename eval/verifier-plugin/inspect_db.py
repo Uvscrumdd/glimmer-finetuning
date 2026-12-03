@@ -2,7 +2,7 @@
 """Inspect hermes-3090 state.db: message shapes + locate acceptance-test sessions."""
 import sqlite3, json, sys
 
-DB = "file:/home/operator/.hermes-3090/state.db?mode=ro"
+DB = "file:/home/the operator/.hermes-3090/state.db?mode=ro"
 db = sqlite3.connect(DB, uri=True)
 db.row_factory = sqlite3.Row
 

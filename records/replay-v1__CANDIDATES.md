@@ -12,7 +12,7 @@ adopted, it enters the dataset through the manifest process like the others.
 **Provenance.** Source: Discord-route fix + re-proof, Nov 29, 2026, session
 `20261129_103748_a58125df` on the 3090 bot (state.db, server-1050) — audit
 ~/workspace/goals/ebay-browser-buying-route/hidden_files/discord-route-fix-reprove-2026-11-29.md.
-Surface: the Discord self-test route (interim route — the main bot "ARES" posts
+Surface: the Discord self-test route (interim route — the main bot "server-1050" posts
 into the voice-General channel chat mentioning the 3090 bot; the bot answered
 in Discord). Real trajectory, 0 synthetic, per the replay-v1 discipline.
 **Verbatim:** the user prompt; the five retained calls with arguments exactly

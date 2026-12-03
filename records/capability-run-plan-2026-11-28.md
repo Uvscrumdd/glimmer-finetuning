@@ -165,7 +165,7 @@ Anything less: candidate is NOT DECENT, §4 cleanup applies, v2 stays live.
   1. Backup: `~/.hermes-3090/config.yaml` → `config.yaml.bak-pre-capability-<date>`.
   2. Edit `default:` → `glimmer-ebay-v3` (the only model string changed).
   3. Verify `session_turn_leases` = 0 twice; SIGTERM the exact gateway PID.
-  4. Relaunch: `HERMES_HOME=/home/operator/.hermes-3090 setsid nohup hermes gateway run`.
+  4. Relaunch: `HERMES_HOME=/home/the operator/.hermes-3090 setsid nohup hermes gateway run`.
   5. Verify: Discord connected, live smoke turn answered by glimmer-ebay-v3.
   (Recorded pattern: Nov 17 swap, gateway PID 526684 → 746109.)
 - **Swap back:** restore the backup config (or edit `default:` back to

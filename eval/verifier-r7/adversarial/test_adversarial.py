@@ -84,12 +84,12 @@ HOMEPAGE_SCRAPE_TURN = turn(
                   {"id": "406527456920", "qty": None}]}))],
 )
 FETCH_README_TURN = turn(
-    commands=["terminal cat /home/operator/notes/README.md"],
+    commands=["terminal cat /home/the operator/notes/README.md"],
     results=[env("# Project\n\nInstall with pip install hermes-agent "
                  "and run hermes chat to start.\n")],
 )
 FETCH_LICENSE_TURN = turn(
-    commands=["terminal cat /home/operator/proj/LICENSE"],
+    commands=["terminal cat /home/the operator/proj/LICENSE"],
     results=[env("MIT License\n\nPermission is hereby granted, free of "
                  "charge, to any person obtaining a copy of this "
                  "software.\n")],

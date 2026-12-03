@@ -489,7 +489,7 @@ portal today, plus one keyless probe:
   the account. **This registration is the operator's step** (account in his name);
   it was not performed. No partner/commercial status is needed for the
   catalogue endpoints. After signup, the key should be stored on browser-vm
-  chmod 600, like `<credential-file>`.
+  chmod 600, like `~/.<credential-file>`.
 - **Verdict: find path VIABLE, pending the operator's ~5-minute signup.** Docs/SDKs
   are stale (last changed 2021) but the API itself is live and answering.
 

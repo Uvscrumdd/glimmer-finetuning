@@ -26,10 +26,10 @@ the operator's Gmail is reachable through the Composio MCP server (registered as
 Multiple Gmail accounts are connected. ALWAYS pass the account field explicitly on every execution:
 
 - DEFAULT: <acct> — <email-redacted> (the operator's main inbox; use unless he names another account)
-- gmail_<acct>, gmail_<acct> — also <email-redacted>
-- gmail_<acct> — <email-redacted>
+- gmail_rivose-hexis, gmail_godson-choya — also <email-redacted>
+- gmail_soce-toher — <email-redacted>
 
-Never use an account whose status is EXPIRED (for example gmail_<acct>).
+Never use an account whose status is EXPIRED (for example gmail_casco-gregg).
 
 ## Core read recipes
 

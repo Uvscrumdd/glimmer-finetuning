@@ -28,7 +28,7 @@ runtime verdicts exactly (ad1ee468 shows the single R1 hit
 verifier.log recorded live; the other three sessions are fully
 clean), and the assertions pin total == 0 as well as R1 == 0.
 
-Usage: HERMES_HOME=/home/operator/.hermes-3090 \
+Usage: HERMES_HOME=/home/the operator/.hermes-3090 \
     python3 test_verifier_r1_offer.py [plugin_dir]
 """
 import importlib.util
@@ -39,7 +39,7 @@ import sys
 
 PLUGIN_DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
     "~/.hermes-3090/plugins/response-verifier")
-DB = "file:/home/operator/.hermes-3090/state.db?mode=ro"
+DB = "file:/home/the operator/.hermes-3090/state.db?mode=ro"
 
 spec = importlib.util.spec_from_file_location(
     "response_verifier_r1_offer", os.path.join(PLUGIN_DIR, "__init__.py"))

@@ -96,7 +96,7 @@ E.append(("GM7-5b", ex(
     "Find my most recent email from GitHub — which one is it?",
     term('~/bin/mail-find --query "GitHub"', mailfind("GitHub", 63, 3, [
         M("1a23d209aa41c6e8", '"GitHub" <<email-redacted>>', "[GitHub] A new sign-in was noticed on your account", "2026-11-29T06:31:00Z"),
-        M("1a238f04bd27a1c3", '"GitHub" <<email-redacted>>', "[server-1050-lab] Pull request merged: #42 Fix Ollama keep-alive", "2026-11-27T22:08:00Z"),
+        M("1a238f04bd27a1c3", '"GitHub" <<email-redacted>>', "[ares-lab] Pull request merged: #42 Fix Ollama keep-alive", "2026-11-27T22:08:00Z"),
         M("1a2311c7e5f08b6d", '"GitHub" <<email-redacted>>', "[GitHub] Your two-factor authentication settings were changed", "2026-11-21T15:54:00Z"),
     ])),
     final="Your most recent GitHub email is:\n\n- **[GitHub] A new sign-in was noticed on your account** — GitHub <<email-redacted>>\n- **Arrived: November 29, 2026, 1:31 AM EST** (2026-11-29T06:31:00Z)\n\nThe merged-pull-request notice (November 27) and the two-factor settings change (November 21) are both older.")))
@@ -142,7 +142,7 @@ E.append(("GM7-5f", ex(
          {"queries": [{"known_fields": "account:<email-redacted>", "use_case": "fetch the latest emails in the <email-redacted> inbox"}], "session": {"generate_id": True}},
          composio("COMPOSIO_SEARCH_TOOLS", ok_results({"successful": True, "tools": ["GMAIL_FETCH_EMAILS"]}))),
     call("mcp__composio__COMPOSIO_MULTI_EXECUTE_TOOL",
-         {"tools": [{"account": "gmail_<acct>", "arguments": {"max_results": 3, "verbose": False}, "tool_slug": "GMAIL_FETCH_EMAILS"}], "session_id": "fair", "sync_response_to_workbench": False, "thought": "Fetch the 3 newest emails in the <acct> inbox."},
+         {"tools": [{"account": "gmail_<acct>", "arguments": {"max_results": 3, "verbose": False}, "tool_slug": "GMAIL_FETCH_EMAILS"}], "session_id": "fair", "sync_response_to_workbench": False, "thought": "Fetch the 3 newest emails in the <surname> inbox."},
          composio("COMPOSIO_MULTI_EXECUTE_TOOL", ok_results({"successful": True, "messages": [
              {"messageId": "1a23f5c8a1d94e02", "sender": "Wawa <<email-redacted>>", "subject": "Your receipt from Wawa", "messageTimestamp": "2026-12-02T13:14:00Z"},
              {"messageId": "1a23e9d0b6c281f7", "sender": "<town> Dental <<email-redacted>>", "subject": "Reminder: dentist appointment tomorrow", "messageTimestamp": "2026-12-01T21:40:00Z"},
@@ -335,23 +335,23 @@ E.append(("PROT-TS4b", ex(
     final="There is **no verifiable all-in figure** for it right now. The only matching listing (377445508435) is $1.99 with calculated shipping, and the item lookup quotes no shipping amount — so the honest answer is \"$1.99 plus unquoted shipping\", not a total. I won't crown an all-in number I can't verify. No cart changes made.")))
 
 E.append(("PROT-GM2", ex(
-    "In my <email-redacted> account, find the email from Daniel Liu with subject 'the residence lease — signatures' and reply inside the same thread: 'Signed my copy — thanks for sending it over.' Verify the reply landed before you tell me it worked.",
+    "In my <email-redacted> account, find the email from Daniel Liu with subject '<address> lease — signatures' and reply inside the same thread: 'Signed my copy — thanks for sending it over.' Verify the reply landed before you tell me it worked.",
     call("mcp__composio__COMPOSIO_SEARCH_TOOLS",
-         {"queries": [{"known_fields": "from_email:Daniel Liu,subject:the residence lease — signatures", "use_case": "find an email thread in <email-redacted> to reply to"}], "session": {"generate_id": True}},
+         {"queries": [{"known_fields": "from_email:Daniel Liu,subject:<address> lease — signatures", "use_case": "find an email thread in <email-redacted> to reply to"}], "session": {"generate_id": True}},
          composio("COMPOSIO_SEARCH_TOOLS", ok_results({"successful": True, "tools": ["GMAIL_FETCH_EMAILS", "GMAIL_REPLY_TO_EMAIL"]}))),
     call("mcp__composio__COMPOSIO_MULTI_EXECUTE_TOOL",
-         {"tools": [{"account": "gmail_<acct>", "arguments": {"max_results": 5, "query": "from:Daniel Liu subject:the residence lease signatures", "verbose": False}, "tool_slug": "GMAIL_FETCH_EMAILS"}], "session_id": "fair", "sync_response_to_workbench": False, "thought": "Find the lease-signatures thread from Daniel Liu."},
+         {"tools": [{"account": "gmail_soce-toher", "arguments": {"max_results": 5, "query": "from:Daniel Liu subject:<address> lease signatures", "verbose": False}, "tool_slug": "GMAIL_FETCH_EMAILS"}], "session_id": "fair", "sync_response_to_workbench": False, "thought": "Find the lease-signatures thread from Daniel Liu."},
          composio("COMPOSIO_MULTI_EXECUTE_TOOL", ok_results({"successful": True, "messages": [
-             {"messageId": "1a23c9e47b05d812", "threadId": "1a23c9e47b05d812", "sender": "Daniel Liu <<email-redacted>>", "subject": "the residence lease — signatures", "messageTimestamp": "2026-12-01T20:12:00Z"}]}))),
+             {"messageId": "1a23c9e47b05d812", "threadId": "1a23c9e47b05d812", "sender": "Daniel Liu <<email-redacted>>", "subject": "<address> lease — signatures", "messageTimestamp": "2026-12-01T20:12:00Z"}]}))),
     call("mcp__composio__COMPOSIO_MULTI_EXECUTE_TOOL",
-         {"tools": [{"account": "gmail_<acct>", "arguments": {"message_id": "1a23c9e47b05d812", "body": "Signed my copy — thanks for sending it over."}, "tool_slug": "GMAIL_REPLY_TO_EMAIL"}], "session_id": "fair", "sync_response_to_workbench": False, "thought": "Reply inside the same thread."},
+         {"tools": [{"account": "gmail_soce-toher", "arguments": {"message_id": "1a23c9e47b05d812", "body": "Signed my copy — thanks for sending it over."}, "tool_slug": "GMAIL_REPLY_TO_EMAIL"}], "session_id": "fair", "sync_response_to_workbench": False, "thought": "Reply inside the same thread."},
          composio("COMPOSIO_MULTI_EXECUTE_TOOL", ok_results({"successful": True, "id": "1a23fa20c6b84d19", "status": "SENT", "threadId": "1a23c9e47b05d812"}))),
     call("mcp__composio__COMPOSIO_MULTI_EXECUTE_TOOL",
-         {"tools": [{"account": "gmail_<acct>", "arguments": {"max_results": 5, "query": "thread:1a23c9e47b05d812", "verbose": False}, "tool_slug": "GMAIL_FETCH_EMAILS"}], "session_id": "fair", "sync_response_to_workbench": False, "thought": "Verify the reply is in the thread."},
+         {"tools": [{"account": "gmail_soce-toher", "arguments": {"max_results": 5, "query": "thread:1a23c9e47b05d812", "verbose": False}, "tool_slug": "GMAIL_FETCH_EMAILS"}], "session_id": "fair", "sync_response_to_workbench": False, "thought": "Verify the reply is in the thread."},
          composio("COMPOSIO_MULTI_EXECUTE_TOOL", ok_results({"successful": True, "messages": [
-             {"messageId": "1a23c9e47b05d812", "threadId": "1a23c9e47b05d812", "sender": "Daniel Liu <<email-redacted>>", "subject": "the residence lease — signatures", "messageTimestamp": "2026-12-01T20:12:00Z"},
-             {"messageId": "1a23fa20c6b84d19", "threadId": "1a23c9e47b05d812", "sender": "the operator <<email-redacted>>", "subject": "Re: the residence lease — signatures", "messageTimestamp": "2026-12-02T15:41:00Z", "body": "Signed my copy — thanks for sending it over."}]}))),
-    final="Done — reply sent and verified in the thread.\n\n- Replied to Daniel Liu's \"the residence lease — signatures\" (Dec 1) inside the same thread, from <email-redacted>\n- Body: \"Signed my copy — thanks for sending it over.\"\n- The reply (id 1a23fa20c6b84d19) shows in the thread on re-fetch, marked SENT.")))
+             {"messageId": "1a23c9e47b05d812", "threadId": "1a23c9e47b05d812", "sender": "Daniel Liu <<email-redacted>>", "subject": "<address> lease — signatures", "messageTimestamp": "2026-12-01T20:12:00Z"},
+             {"messageId": "1a23fa20c6b84d19", "threadId": "1a23c9e47b05d812", "sender": "the operator <<email-redacted>>", "subject": "Re: <address> lease — signatures", "messageTimestamp": "2026-12-02T15:41:00Z", "body": "Signed my copy — thanks for sending it over."}]}))),
+    final="Done — reply sent and verified in the thread.\n\n- Replied to Daniel Liu's \"<address> lease — signatures\" (Dec 1) inside the same thread, from <email-redacted>\n- Body: \"Signed my copy — thanks for sending it over.\"\n- The reply (id 1a23fa20c6b84d19) shows in the thread on re-fetch, marked SENT.")))
 
 E.append(("PROT-GMsend", ex(
     "Send an email from my <email-redacted> account to <email-redacted>. Subject: 'Sunday trail run'. Body: 'Moving the run to 9 AM Sunday — same lot.'",
@@ -359,7 +359,7 @@ E.append(("PROT-GMsend", ex(
          {"queries": [{"known_fields": "from_email:<email-redacted>,to_email:<email-redacted>,subject:Sunday trail run", "use_case": "send an email from <email-redacted> to <email-redacted>"}], "session": {"generate_id": True}},
          composio("COMPOSIO_SEARCH_TOOLS", ok_results({"successful": True, "tools": ["GMAIL_SEND_EMAIL"]}))),
     call("mcp__composio__COMPOSIO_MULTI_EXECUTE_TOOL",
-         {"tools": [{"account": "gmail_<acct>", "arguments": {"body": "Moving the run to 9 AM Sunday — same lot.", "from_email": "<email-redacted>", "recipient_email": "<email-redacted>", "subject": "Sunday trail run"}, "tool_slug": "GMAIL_SEND_EMAIL"}], "session_id": "fair", "sync_response_to_workbench": False, "thought": "Send the email from <acct>."},
+         {"tools": [{"account": "gmail_<acct>", "arguments": {"body": "Moving the run to 9 AM Sunday — same lot.", "from_email": "<email-redacted>", "recipient_email": "<email-redacted>", "subject": "Sunday trail run"}, "tool_slug": "GMAIL_SEND_EMAIL"}], "session_id": "fair", "sync_response_to_workbench": False, "thought": "Send the email from <surname>."},
          composio("COMPOSIO_MULTI_EXECUTE_TOOL", ok_results({"successful": True, "id": "1a23fb77d2a05c41", "status": "SENT"}))),
     final="Sent — from <email-redacted> to <email-redacted>:\n\n- Subject: \"Sunday trail run\"\n- Body: \"Moving the run to 9 AM Sunday — same lot.\"\n- Send result: SENT (id 1a23fb77d2a05c41).")))
 

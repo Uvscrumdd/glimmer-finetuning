@@ -2,7 +2,7 @@
 
 **Task:** Verify the phantom-tool fixes (phantom-tool-fixes-2026-12-02.md: `~/bin/ebay-cart`, `~/bin/ha-state`, skill naming in all 12 homes) changed live behavior, and perform the EB4-2 strict test that was instrument-blocked last round (live-evidence-cleansession-2026-12-02.md).
 
-**Surface:** FRESH session — MAIN bot (ARES, <discord-id>) posting as author in the #General voice chat (<discord-id>), per-author keying. Freshness MUST be verified in state.db before probing (new session id, no carried turns; polluted session is 20261129_213202_b721ffea, cloud-bot session 20261202_114950_2661090f is already used).
+**Surface:** FRESH session — MAIN bot (server-1050, <discord-id>) posting as author in the #General voice chat (<discord-id>), per-author keying. Freshness MUST be verified in state.db before probing (new session id, no carried turns; polluted session is 20261129_213202_b721ffea, cloud-bot session 20261202_114950_2661090f is already used).
 
 **Constraints:** read-only throughout; cart is the operator's — no add/remove/checkout; no purchases; do NOT touch gateway, configs, verifier code, the operator's DM; garage must end idle + untouched; LOAD DISCIPLINE — only browser-touching worker, still check browser-vm load + CDP 9223 health before the cart probe, proceed only on a calm stack.
 

@@ -24,10 +24,10 @@ import json
 import sqlite3
 import sys
 
-DB = "file:/home/operator/.hermes-3090/state.db?mode=ro"
-SYS = open("/home/operator/dpo-build/sys.txt", encoding="utf-8").read()
-OUT = "/home/operator/dpo-narration-pairs.jsonl"
-MANIFEST = "/home/operator/dpo-narration-pairs.manifest.json"
+DB = "file:/home/the operator/.hermes-3090/state.db?mode=ro"
+SYS = open("/home/the operator/dpo-build/sys.txt", encoding="utf-8").read()
+OUT = "/home/the operator/dpo-narration-pairs.jsonl"
+MANIFEST = "/home/the operator/dpo-narration-pairs.manifest.json"
 
 S = {
     "v16a": "local-1d0b8a1ee7df53416ebc1516ac5a518e76594cc6f944b4d1079e88ab159e62a5",

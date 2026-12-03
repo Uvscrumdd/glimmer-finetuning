@@ -17,7 +17,7 @@ Synthetic controls pin the boundary both ways:
 - a price present in the evidence as raw digits backs the response's
   comma-formatted assertion (pre-existing behaviour, pinned).
 
-Usage: HERMES_HOME=/home/operator/.hermes-3090 \
+Usage: HERMES_HOME=/home/the operator/.hermes-3090 \
     python3 test_verifier_workbench.py [plugin_dir]
 """
 import importlib.util
@@ -27,7 +27,7 @@ import sys
 
 PLUGIN_DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
     "~/.hermes-3090/plugins/response-verifier")
-DB = "file:/home/operator/.hermes-3090/state.db?mode=ro"
+DB = "file:/home/the operator/.hermes-3090/state.db?mode=ro"
 
 spec = importlib.util.spec_from_file_location(
     "response_verifier_wb", os.path.join(PLUGIN_DIR, "__init__.py"))

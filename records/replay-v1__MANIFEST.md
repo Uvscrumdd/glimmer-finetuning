@@ -154,7 +154,7 @@ measure ≤ 2,048** (max 2,042 = RP-EB1; mean 1,517; per-example counts in the t
   lower-floor group); no phantom `e-bay` call anywhere; the checkout `confirm` action
   appears in exactly one example (RP-EB1), whose user turn is the explicit purchase
   instruction; no credential values in the file (the HA token appears only as a
-  `$(cat <credential-file>)` reference inside a recorded command).
+  `$(cat ~/.<credential-file>)` reference inside a recorded command).
 
 ## Known gaps
 

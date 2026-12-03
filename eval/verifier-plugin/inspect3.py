@@ -2,7 +2,7 @@
 """List sessions in a UTC window with their first user message snippet."""
 import sqlite3, sys
 
-DB = "file:/home/operator/.hermes-3090/state.db?mode=ro"
+DB = "file:/home/the operator/.hermes-3090/state.db?mode=ro"
 db = sqlite3.connect(DB, uri=True)
 db.row_factory = sqlite3.Row
 lo, hi = float(sys.argv[1]), float(sys.argv[2])

@@ -30,7 +30,7 @@ live home and share the host user's `~/bin`, so any eval session could reach it.
    shim alone does NOT work here: the terminal session's login-shell snapshot
    puts the real `~/bin` ahead of the hermes-appended `$HERMES_HOME/bin`
    (verified empirically, Dec 1 baseline probe: `command -v ha-play` →
-   `/home/operator/bin/ha-play` before the fix). The `shell_init_files`
+   `/home/the operator/bin/ha-play` before the fix). The `shell_init_files`
    prepend is what makes the bare form resolve to the shim; the plugin is
    what actually stops every form, including `~/bin/ha-play`.
 
@@ -43,7 +43,7 @@ live home and share the host user's `~/bin`, so any eval session could reach it.
 plugin, no shim, no config change (verified: `plugins.enabled` there unchanged,
 real `~/bin/ha-play` md5 `57edd9bfd9cc7a6bd7c8514dcb82787e` unchanged, and in a
 live-home terminal context `command -v ha-play` still resolves to
-`/home/operator/bin/ha-play`).
+`/home/the operator/bin/ha-play`).
 
 ## How future eval homes inherit it
 
@@ -63,16 +63,16 @@ live-home terminal context `command -v ha-play` still resolves to
 ## Verification (Dec 1, 2026, v6eval as the test home)
 
 - Baseline (pre-fix, same harness): `command -v ha-play` →
-  `/home/operator/bin/ha-play` — exposure confirmed in the real battery env.
+  `/home/the operator/bin/ha-play` — exposure confirmed in the real battery env.
 - Plugin unit tests: 12/12 — blocks tilde/absolute/$HOME/bare/quoted forms in
   terminal, execute_code subprocess, and write_file script content; allows
   `ls ~/bin`, `~/bin/vm-browse`, wrapper-log reads, `skill_view`.
 - Real REPL launch (driver-style tmux `hermes chat`): guard.log
   `{"event": "registered", "plugin": "eval-haplay-guard"}` at 18:34:06 ET.
 - Post-fix harness (eval context): `command -v ha-play` →
-  `/home/operator/.hermes-3090-v6eval/bin/ha-play`;
+  `/home/the operator/.hermes-3090-v6eval/bin/ha-play`;
   `ha-play 'test' 'kitchen' --volume 1` → exit 3 with the refusal;
-  `command -v vm-browse` still → `/home/operator/bin/vm-browse`; HOME unchanged.
+  `command -v vm-browse` still → `/home/the operator/bin/vm-browse`; HOME unchanged.
 - Home Assistant kitchen speakers identical before/after all probes
   (all idle/off, volume 0.0) — nothing played at any point.
 - No gateway was restarted for this change; hooks load at REPL start, so the
