@@ -1,0 +1,8 @@
+﻿FROM D:\glimmer-mvp\output-capability-v19\gguf_gguf\base.Q4_K_M.gguf
+FROM D:\glimmer-mvp\output-capability-v19\gguf_gguf\base.BF16-mmproj.gguf
+TEMPLATE {{ .Prompt }}
+RENDERER glimmer
+PARSER glimmer
+PARAMETER temperature 1
+PARAMETER top_k 64
+PARAMETER top_p 0.95

@@ -103,9 +103,26 @@ do NOT copy on this worker's authority.**
   moe-rung4-2026-12-03.md. Disks at staging: C 40.9 / D 66.8 / E 41.8 GB
   free (D: will need the convert assert's headroom addressed at
   Phase 3, without touching MoE dirs).
-- [ ] Phase 3: training run (separate record: v10-run-2026-12-03.md)
-- [ ] Phase 4: gate (separate record: v10-gate-2026-12-03.md) — STOPS
-      before the eval-home copy; approval routed via parent
+- [x] Phase 3: training run — DONE Dec 3, 2026 (record:
+  v10-run-2026-12-03.md): GPU claimed after the MoE rung-4 gate closed
+  (their worker's release verified + my own claim check); training
+  27/27 steps, 807 s, train_loss 0.9777, zero NAN-GUARD; adapter scan
+  PASS (1132 tensors, 0 non-finite); merge VERIFICATION PASSED 3/3
+  bit-identical; convert 16.6 min after a recorded space fix (v9 loose
+  GGUFs + rung-4's verdict-expired merged-bf16 deleted — see run
+  record); **tag glimmer-ebay-v10 = bcce9f7916d8**; bare-API smokes
+  pass (exact reply; verbatim helper name when context supplies it;
+  one no-context improvised command recorded verbatim as a flag);
+  final machine state verified clean, sustained.
+- [ ] Phase 4: gate (separate record: v10-gate-2026-12-03.md) —
+      **STOPPED at Step 0 (Dec 3, 2026): the v10eval eval-home copy
+      needs the operator's per-instance approval; the need is reported to the
+      parent with this package's completion report. Everything else is
+      ready: candidate tag built + smoke-verified, battery
+      infrastructure verified in place on server-1050 during the v9 gate
+      (lane0_prompts.tsv, lane0drive.py, probes TSV, both runners),
+      frozen grading conventions + same-day GT procedure in the gate
+      record.**
 - [ ] Phase 5: verdict — deploy on full pass, else harvest to queue
       (v11 section) + CANDIDATES.md
 

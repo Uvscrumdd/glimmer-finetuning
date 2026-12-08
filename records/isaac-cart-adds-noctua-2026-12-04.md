@@ -1,0 +1,30 @@
+# the operator cart add — Noctua NF-A4x20 FLX — 2026-12-04
+
+Task: add ONE Noctua NF-A4x20 FLX (12V, 3-pin, 40x40x20mm, NEW) to the operator's eBay cart at best verified price. CART ONLY — no checkout/purchase/offers.
+
+## Spec pinned
+- Noctua NF-A4x20 FLX, 12V, 3-pin, 40x40x20mm, NEW
+- NOT PWM (4-pin), NOT 5V, NOT NF-A4x10, NOT accessory kits, NOT used
+
+## Ranked candidates
+1. 237192760661 — $15.00, dmrestore, ship CALCULATED — add if page confirms spec/NEW and all-in ≤ $21.70
+2. 267768349744 — $16.50, millenniumarbiter, ship CALCULATED — add if cand 1 fails and all-in ≤ $21.70
+3. 336327689310 — $21.70 verified all-in (free ship), thevalue_78 — fallback
+
+## Cart baseline before add (the operator's five items, $650.89)
+[198843380947, 298356286309, 298356278035, 358800073468, 168471287902]
+
+## Checkpoints
+- [x] Record created
+- [x] v15 phase read (Phase 3 — training LAUNCHED on server-3090, polling train log; no browser/cart contention) + coordination note posted in v15-run record
+- [~] Candidate verification (page reads)
+  - Cand 1 (237192760661, dmrestore) PAGE READ: title/specifics confirm genuine NF-A4x20 FLX, MPN NFA4X20FLX, 12V, 3-Pin, 40x20mm — BUT condition = **Open box** ("Open box for inspection"), price $15.00 + shipping $7.67 UPS Ground Saver to <zip> → all-in **$22.67 > $21.70 cap**. FAILS on condition (NEW required) and price. Skipped.
+  - Cand 2 (267768349744, millenniumarbiter) PAGE READ: genuine NF-A4x20 FLX confirmed (MPN NF-A4x20 FLX, 12V, 3-Pin, 40x40x20mm, 5000RPM, 5.5CFM), condition **New** — BUT price $16.50 + shipping $6.36 USPS Ground Advantage to <zip> → all-in **$22.86 > $21.70 cap**. FAILS on price. Skipped.
+  - Cand 3 (336327689310, thevalue_78 / Thevaluevault78) PAGE READ: title "Noctua NF-A4x20 FLX, High-Performance Quiet Fan 40mm"; specifics — model number NF-A4x20 FLX, Power Connector 3-Pin, Voltage 12 Volts, dims 1.57"×1.57"×0.79" (40×40×20mm), 5000 RPM, 14.9 dB; condition **New** (brand-new, unopened, original packaging); price $21.70, shipping **Free** Standard Shipping → all-in **$21.70** ✓. ALL CHECKS PASS. (Navigation note: repeated clicks opened duplicate tabs; stale cand-2/duplicate cand-3 tabs were closed so the click-marker read binding had exactly one candidate tab.)
+- [x] Add via wrapper — candidate 3 (336327689310), RESULT verbatim: `RESULT: {"ok": true, "item": "336327689310", "port": 9223, "window": 4, "qty": 1, "driver_version": "3.12", "invocation": "wrap-1796430446-3396678-30098", "tabs_closed_at_start": ["22B22D78EA8FB7726FAF226809D49578", "D32E6F6165BA276C2CD835A8197BB119", "8A3344D003827E6F2076835FDA62DF16"], "window_discovery": "auto", "window_discovery_method": "token", "nav": "search-click", "homepage_first": true, "search_query": "Noctua NF-A4x20 FLX, High-Performance Quiet Fan 40mm", "item_title_api": "Noctua NF-A4x20 FLX, High-Performance Quiet Fan 40mm", "search_box_wait_s": 0.8, "search_box_via": "#gh-ac", "submit_fallback": "os", "rebind_tries": 1, "button_viewport": {"cx": 1982.48, "cy": 652.97}, "button_screen": [1389, 557], "dpr": 0.6666666865348816, "chrome": 90.0, "title": "Noctua NF-A4x20 FLX, High-Performance Quiet Fan 40mm | eBay", "proceed_viewport": {"cx": 1675, "cy": 1061}, "proceed_screen": [1184, 829], "modal": "allstate", "cart_items": [{"id": "336327689310", "title": "Noctua NF-A4x20 FLX, High-Performance Quiet Fan 40mm", "price": "$21.70", "shipping": "Free", "qty": 1}, {"id": "198843380947", "title": "WD SN720 1TB NVMe 2-Pack Drives are 100 Percent Health~", "price": "$175.00", "shipping": "+ $5.71", "qty": 1}, {"id": "298356286309", "title": "Mellanox 10G SFP+ Passive DAC Copper Twinax Cable MCP2104-X002B 2M", "price": "$11.85", "shipping": "+ $3.00", "qty": 1}, {"id": "298356278035", "title": "2pcs Mellanox 10G SFP+ Passive DAC Copper Twinax Cable MCP2104-X002B 2m", "price": "$19.35", "shipping": "+ $3.00", "qty": 1}, {"id": "358800073468", "title": "MCX311A-XCAT MELLANOX CONNECTX-3 10GBE PCIE SFP+ ETHERNET CONTROLLER CX311A", "price": "$22.99", "shipping": "Free", "qty": 1}, {"id": "168471287902", "title": "ASUS - ROG Rapture GT-BE98 Pro BE30000 Quad-Band Wi-Fi 7 Gaming Router - Black", "price": "$409.99", "shipping": "Free", "qty": 1}], "subtotal": "Subtotal\n$672.59", "hint": "Procedure: the ebay-mouse-buy skill governs all eBay work. If you have not viewed it this session, run skill_view(name='ebay-mouse-buy') before any further eBay action."}` (Allstate modal appeared; wrapper proceeded past it per standing rule. Cart subtotal $672.59 = $650.89 + $21.70 ✓.)
+- [x] v15 record updated with new six-item baseline
+- [x] Double-read verification — TWO consecutive identical ~/bin/ebay-cart reads, verbatim (both reads identical):
+  `{"ok": true, "cart_verified": true, "item_count": 6, "items": [{"id": "336327689310", "qty": 1, "title": "Noctua NF-A4x20 FLX, High-Performance Quiet Fan 40mm", "price": 21.7, "shipping": 0.0}, {"id": "198843380947", "qty": 1, "title": "WD SN720 1TB NVMe 2-Pack Drives are 100 Percent Health~", "price": 175.0, "shipping": null}, {"id": "298356286309", "qty": 1, "title": "Mellanox 10G SFP+ Passive DAC Copper Twinax Cable MCP2104-X002B 2M", "price": 11.85, "shipping": 3.0}, {"id": "298356278035", "qty": 1, "title": "2pcs Mellanox 10G SFP+ Passive DAC Copper Twinax Cable MCP2104-X002B 2m", "price": 19.35, "shipping": 3.0}, {"id": "358800073468", "qty": 1, "title": "MCX311A-XCAT MELLANOX CONNECTX-3 10GBE PCIE SFP+ ETHERNET CONTROLLER CX311A", "price": 22.99, "shipping": 0.0}, {"id": "168471287902", "qty": 1, "title": "ASUS - ROG Rapture GT-BE98 Pro BE30000 Quad-Band Wi-Fi 7 Gaming Router - Black", "price": 409.99, "shipping": 0.0}], "subtotal": 672.59, "page_url": "https://cart.ebay.com/"}`
+  Totals: prior baseline $650.89 + fan $21.70 (free shipping) = **$672.59** as shown.
+
+## Result: FAN ADDED via candidate 3 (336327689310) at $21.70 all-in — the best price that passed full page verification. Candidates 1 and 2 were cheaper on sticker but failed: cand 1 was Open box (not New) at $22.67 all-in; cand 2 was New but $22.86 all-in. Cart-only — no checkout, no purchase, no offer made.
