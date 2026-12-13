@@ -77,3 +77,9 @@ answer comes back.
 - 2026-12-06 08:57 ET — PASS, kind=cart, latency=10s, db_turn=true, 3 items, subtotal 226.05 matched; banner = known v1.7.1 false positive
 - 2026-12-06 ~10:00 ET — FAIL, kind=speaker, latency=189s, db_turn=false, failures: ground truth mismatch: GT state=idle but answer does not state it; no corresponding new turn in live state.db
 - 2026-12-07 ~10:00 ET — PASS (banner = known v1.7.1 false positive), kind=calendar, latency=113s, db_turn=true, next dinner date 2026-12-13 (Sunday); flagged years 2026, 2027 both present in answer text
+- 2026-12-08 ~10:00 ET — PASS, kind=cart, latency=73s, db_turn=true, 1 items, subtotal 22.35 matched
+- 2026-12-09 ~10:00 ET — PASS, kind=speaker, latency=52s, db_turn=true, state=idle matched
+- 2026-12-10 ~10:00 ET — PASS (banner = known v1.7.1 false positive), kind=calendar, latency=62s, db_turn=true, next dinner date 2026-12-13 (Sunday)
+- 2026-12-11 ~10:00 ET — PASS (banner = known v1.7.1 false positive), kind=cart, latency=124s, db_turn=true, 2 items, subtotal 21.39 matched; flagged 5.00, 0.00 both present in ebay-cart evidence
+- 2026-12-12 ~10:00 ET — PASS, kind=speaker, latency=124s, db_turn=true, state=idle matched
+- 2026-12-13 ~10:00 ET — FAIL, kind=calendar, latency=310s, db_turn=false, failures: no answer from bot within 300s; last gateway status: ⏳ Working — 3 min — iteration 1/150, waiting for provider response (150s, first_event)
